@@ -11,6 +11,8 @@
 		970141F82E076AF900E2A119 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 970141F62E076AF900E2A119 /* Localizable.xcstrings */; };
 		9704AC572EFEA7810012E32D /* yamlmap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9704AC562EFEA7810012E32D /* yamlmap.cpp */; };
 		9704AC5A2EFEA7810012E32D /* yamlmap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9704AC562EFEA7810012E32D /* yamlmap.cpp */; };
+		97063E6B30D04E4F000CBE7F /* SSI263Synth.h in Headers */ = {isa = PBXBuildFile; fileRef = 97063E6930D04E4F000CBE7F /* SSI263Synth.h */; };
+		97063E6C30D04E4F000CBE7F /* SSI263Synth.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 97063E6A30D04E4F000CBE7F /* SSI263Synth.cpp */; };
 		97270E782EECC1F3005D3DD7 /* BreakpointCard.h in Headers */ = {isa = PBXBuildFile; fileRef = 97270E752EECC1F3005D3DD7 /* BreakpointCard.h */; };
 		97270E832EECC283005D3DD7 /* Debugger_Commands.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B09AB714277A1BA40002A6C3 /* Debugger_Commands.cpp */; };
 		97270E842EECC283005D3DD7 /* Debugger_Parser.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B09AB709277A1BA30002A6C3 /* Debugger_Parser.cpp */; };
@@ -169,7 +171,6 @@
 		B0098CB2277E148600F38E0C /* daa.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B049E7CE277A339700FC14A3 /* daa.cpp */; };
 		B0098CB3277E148600F38E0C /* z80mem.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B049E7CF277A339700FC14A3 /* z80mem.cpp */; };
 		B0098CB6277E171100F38E0C /* Card.h in Headers */ = {isa = PBXBuildFile; fileRef = B09AB618277A14DB0002A6C3 /* Card.h */; };
-		B0098CB7277E171100F38E0C /* SSI263Phonemes.h in Headers */ = {isa = PBXBuildFile; fileRef = B09AB61A277A14DB0002A6C3 /* SSI263Phonemes.h */; };
 		B0098CBA277E171100F38E0C /* SoundCore.h in Headers */ = {isa = PBXBuildFile; fileRef = B09AB649277A14DB0002A6C3 /* SoundCore.h */; };
 		B0098CBB277E171100F38E0C /* DiskLog.h in Headers */ = {isa = PBXBuildFile; fileRef = B09AB5EB277A14DA0002A6C3 /* DiskLog.h */; };
 		B0098CBC277E171100F38E0C /* registryclass.h in Headers */ = {isa = PBXBuildFile; fileRef = B09AB7A0277A20FA0002A6C3 /* registryclass.h */; };
@@ -765,6 +766,8 @@
 		970141F92E076AF900E2A119 /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/Preferences.xcstrings; sourceTree = "<group>"; };
 		9704AC552EFEA7810012E32D /* yamlmap.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = yamlmap.h; path = source/frontends/common2/yamlmap.h; sourceTree = "<group>"; };
 		9704AC562EFEA7810012E32D /* yamlmap.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = yamlmap.cpp; path = source/frontends/common2/yamlmap.cpp; sourceTree = "<group>"; };
+		97063E6930D04E4F000CBE7F /* SSI263Synth.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = SSI263Synth.h; path = source/SSI263Synth.h; sourceTree = "<group>"; };
+		97063E6A30D04E4F000CBE7F /* SSI263Synth.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = SSI263Synth.cpp; path = source/SSI263Synth.cpp; sourceTree = "<group>"; };
 		97270E752EECC1F3005D3DD7 /* BreakpointCard.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = BreakpointCard.h; path = source/Debugger/BreakpointCard.h; sourceTree = "<group>"; };
 		97270E762EECC1F3005D3DD7 /* BreakpointCard.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = BreakpointCard.cpp; path = source/Debugger/BreakpointCard.cpp; sourceTree = "<group>"; };
 		97419F2F2AF5EE4900FC1B52 /* PrintChar21.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = PrintChar21.ttf; path = debugger/Kreative/PrintChar21.ttf; sourceTree = "<group>"; };
@@ -1031,7 +1034,6 @@
 		B09AB617277A14DB0002A6C3 /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = CMakeLists.txt; path = source/CMakeLists.txt; sourceTree = SOURCE_ROOT; };
 		B09AB618277A14DB0002A6C3 /* Card.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Card.h; path = source/Card.h; sourceTree = SOURCE_ROOT; };
 		B09AB619277A14DB0002A6C3 /* Riff.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Riff.cpp; path = source/Riff.cpp; sourceTree = SOURCE_ROOT; };
-		B09AB61A277A14DB0002A6C3 /* SSI263Phonemes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SSI263Phonemes.h; path = source/SSI263Phonemes.h; sourceTree = SOURCE_ROOT; };
 		B09AB61B277A14DB0002A6C3 /* Common.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Common.h; path = source/Common.h; sourceTree = SOURCE_ROOT; };
 		B09AB61C277A14DB0002A6C3 /* Harddisk.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Harddisk.cpp; path = source/Harddisk.cpp; sourceTree = SOURCE_ROOT; };
 		B09AB61D277A14DB0002A6C3 /* Mockingboard.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = Mockingboard.cpp; path = source/Mockingboard.cpp; sourceTree = SOURCE_ROOT; };
@@ -1867,7 +1869,8 @@
 				B09AB623277A14DB0002A6C3 /* Speech.h */,
 				B09AB5F4277A14DA0002A6C3 /* SSI263.cpp */,
 				B09AB63D277A14DB0002A6C3 /* SSI263.h */,
-				B09AB61A277A14DB0002A6C3 /* SSI263Phonemes.h */,
+				97063E6A30D04E4F000CBE7F /* SSI263Synth.cpp */,
+				97063E6930D04E4F000CBE7F /* SSI263Synth.h */,
 				B09AB63A277A14DB0002A6C3 /* StdAfx.cpp */,
 				B09AB60C277A14DA0002A6C3 /* StdAfx.h */,
 				B089EF3227BB051900BDC415 /* StrFormat.cpp */,
@@ -2364,7 +2367,6 @@
 				97D1D5502D2085D80088C2A2 /* zip.h in Headers */,
 				B0098CCB277E171100F38E0C /* 6821.h in Headers */,
 				9768930B2DEB8F7B0040CB83 /* bitmap.h in Headers */,
-				B0098CB7277E171100F38E0C /* SSI263Phonemes.h in Headers */,
 				B0098CE9277E171200F38E0C /* Disk.h in Headers */,
 				97F4E8022E0B1FDB00541725 /* ProDOS_FileSystem.h in Headers */,
 				B0098CEE277E171200F38E0C /* NoSlotClock.h in Headers */,
@@ -2375,6 +2377,7 @@
 				B0098CC6277E171100F38E0C /* cassettetape.h in Headers */,
 				97D1D5572D2085D80088C2A2 /* unzip.h in Headers */,
 				B0F84FFD27D1B3F30015F642 /* W5100.h in Headers */,
+				97063E6B30D04E4F000CBE7F /* SSI263Synth.h in Headers */,
 				B0098CD4277E171100F38E0C /* Tape.h in Headers */,
 				B0098CED277E171200F38E0C /* z80mem.h in Headers */,
 				B0098CC5277E171100F38E0C /* NTSC.h in Headers */,
@@ -3010,6 +3013,7 @@
 				B0098C8D277E140100F38E0C /* Pravets.cpp in Sources */,
 				B0098C99277E140100F38E0C /* DiskImageHelper.cpp in Sources */,
 				B0098CB3277E148600F38E0C /* z80mem.cpp in Sources */,
+				97063E6C30D04E4F000CBE7F /* SSI263Synth.cpp in Sources */,
 				B0098C92277E140100F38E0C /* SSI263.cpp in Sources */,
 				B0098CA8277E147500F38E0C /* Joystick.cpp in Sources */,
 				B0098C9C277E143200F38E0C /* benchmark.cpp in Sources */,
