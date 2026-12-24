@@ -15,7 +15,6 @@
 #include "frontends/libretro/environment.h"
 #include "frontends/libretro/retroregistry.h"
 #include "frontends/libretro/serialisation.h"
-#include "frontends/libretro/vfscopy.h"
 #include "frontends/libretro/input/joypad.h"
 #include "frontends/libretro/input/analog.h"
 #include "frontends/libretro/input/mouse.h"
@@ -36,6 +35,10 @@ namespace
 
     bool retro_set_eject_state(bool ejected)
     {
+        if (!ourGame)
+        {
+            return false;
+        }
         ourGame->updateVariables();
         ra2::log_cb(RETRO_LOG_INFO, "RA2: %s (%d)\n", __FUNCTION__, ejected);
         return ourGame->getDiskControl().setEjectedState(ejected);
@@ -43,18 +46,30 @@ namespace
 
     bool retro_get_eject_state()
     {
+        if (!ourGame)
+        {
+            return false;
+        }
         ourGame->updateVariables();
         return ourGame->getDiskControl().getEjectedState();
     }
 
     unsigned retro_get_image_index()
     {
+        if (!ourGame)
+        {
+            return 0;
+        }
         ourGame->updateVariables();
         return ourGame->getDiskControl().getImageIndex();
     }
 
     bool retro_set_image_index(unsigned index)
     {
+        if (!ourGame)
+        {
+            return false;
+        }
         ourGame->updateVariables();
         ra2::log_cb(RETRO_LOG_INFO, "RA2: %s (%d)\n", __FUNCTION__, index);
         return ourGame->getDiskControl().setImageIndex(index);
@@ -62,26 +77,39 @@ namespace
 
     unsigned retro_get_num_images()
     {
+        if (!ourGame)
+        {
+            return 0;
+        }
         ourGame->updateVariables();
         return ourGame->getDiskControl().getNumImages();
     }
 
     bool retro_replace_image_index(unsigned index, const struct retro_game_info *info)
     {
-        ourGame->updateVariables();
-        ra2::log_cb(RETRO_LOG_INFO, "RA2: %s (%s)\n", __FUNCTION__, info->path);
-        if (info->path)
+        if (!ourGame)
         {
+            return false;
+        }
+        ourGame->updateVariables();
+        if (info && info->path)
+        {
+            ra2::log_cb(RETRO_LOG_INFO, "RA2: %s (%d) = %s\n", __FUNCTION__, index, info->path);
             return ourGame->getDiskControl().replaceImageIndex(index, info->path);
         }
         else
         {
+            ra2::log_cb(RETRO_LOG_INFO, "RA2: %s (%d) = remove\n", __FUNCTION__, index);
             return ourGame->getDiskControl().removeImageIndex(index);
         }
     }
 
     bool retro_add_image_index()
     {
+        if (!ourGame)
+        {
+            return false;
+        }
         ourGame->updateVariables();
         ra2::log_cb(RETRO_LOG_INFO, "RA2: %s\n", __FUNCTION__);
         return ourGame->getDiskControl().addImageIndex();
@@ -96,6 +124,10 @@ namespace
 
     bool retro_get_image_path(unsigned index, char *path, size_t len)
     {
+        if (!ourGame)
+        {
+            return false;
+        }
         ourGame->updateVariables();
         ra2::log_cb(RETRO_LOG_INFO, "RA2: %s (%d)\n", __FUNCTION__, index);
         return ourGame->getDiskControl().getImagePath(index, path, len);
@@ -103,6 +135,10 @@ namespace
 
     bool retro_get_image_label(unsigned index, char *label, size_t len)
     {
+        if (!ourGame)
+        {
+            return false;
+        }
         ourGame->updateVariables();
         ra2::log_cb(RETRO_LOG_INFO, "RA2: %s (%d)\n", __FUNCTION__, index);
         return ourGame->getDiskControl().getImageLabel(index, label, len);
@@ -110,6 +146,10 @@ namespace
 
     void retro_keyboard_event(bool down, unsigned keycode, uint32_t character, uint16_t key_modifiers)
     {
+        if (!ourGame)
+        {
+            return;
+        }
         ourGame->keyboardCallback(down, keycode, character, key_modifiers);
     }
 
@@ -223,9 +263,6 @@ void retro_set_environment(retro_environment_t cb)
     else
         ra2::log_cb = ra2::fallback_log;
 
-    // content on paths only the frontend can open (smb://, saf://)
-    ra2::initVfs(cb);
-
     static const struct retro_controller_description controllers[] = {
         {"Standard Joypad", RETRO_DEVICE_JOYPAD},
         {"Analog Joypad", RETRO_DEVICE_ANALOG},
@@ -248,12 +285,6 @@ void retro_set_environment(retro_environment_t cb)
     // see retro_get_memory_data() below
     bool achievements = true;
     cb(RETRO_ENVIRONMENT_SET_SUPPORT_ACHIEVEMENTS, &achievements);
-
-    const char *saveDirectory = nullptr;
-    if (cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &saveDirectory))
-    {
-        ra2::save_directory = saveDirectory;
-    }
 
     unsigned dciVersion = 0;
     if (cb(RETRO_ENVIRONMENT_GET_DISK_CONTROL_INTERFACE_VERSION, &dciVersion) && (dciVersion >= 1))
@@ -325,7 +356,7 @@ bool retro_load_game(const retro_game_info *info)
     enum retro_pixel_format fmt = RETRO_PIXEL_FORMAT_XRGB8888;
     if (!ra2::environ_cb(RETRO_ENVIRONMENT_SET_PIXEL_FORMAT, &fmt))
     {
-        ra2::log_cb(RETRO_LOG_INFO, "XRGB8888 is not supported.\n");
+        ra2::log_cb(RETRO_LOG_ERROR, "XRGB8888 is not supported.\n");
         return false;
     }
 
@@ -346,8 +377,7 @@ bool retro_load_game(const retro_game_info *info)
             const std::string gamePath = info->path;
             if (endsWith(gamePath, snapshotEnding))
             {
-                const std::string snapshotPath = ra2::localCopy(gamePath);
-                ok = !snapshotPath.empty() && game->loadSnapshot(snapshotPath);
+                ok = game->loadSnapshot(gamePath);
             }
             else if (endsWith(gamePath, playlistEnding))
             {
@@ -357,14 +387,16 @@ bool retro_load_game(const retro_game_info *info)
             {
                 ok = game->getDiskControl().insertDisk(DRIVE_1, gamePath);
             }
-            ra2::log_cb(RETRO_LOG_INFO, "Game path: %s -> %d\n", info->path, ok);
+            ra2::log_cb(RETRO_LOG_INFO, "Game path: %s -> %s\n", info->path, ok ? "true" : "false");
         }
 
-        if (ok)
+        if (!ok)
         {
-            ra2::display_message("Enable Game Focus Mode for better keyboard handling");
-            std::swap(ourGame, game);
+            return false;
         }
+
+        ra2::display_message("Enable Game Focus Mode for better keyboard handling");
+        std::swap(ourGame, game);
 
         // define memory map to allow exposing both main RAM and aux RAM.
         // retro_get_memory_data will continue to return just main RAM.
@@ -386,11 +418,11 @@ bool retro_load_game(const retro_game_info *info)
         mmaps.num_descriptors = 2;
         ra2::environ_cb(RETRO_ENVIRONMENT_SET_MEMORY_MAPS, &mmaps);
 
-        return ok;
+        return true;
     }
     catch (const std::exception &e)
     {
-        ra2::log_cb(RETRO_LOG_INFO, "Exception: %s\n", e.what());
+        ra2::log_cb(RETRO_LOG_ERROR, "Exception: %s\n", e.what());
     }
 
     return false;
@@ -399,7 +431,9 @@ bool retro_load_game(const retro_game_info *info)
 void retro_unload_game(void)
 {
     ourGame.reset();
-    ra2::removeLocalCopies();
+    // the frontend sets the initial image before each load: this content's must not
+    // steer the next one's start disk
+    ra2::DiskControl::clearInitialPath();
     ra2::log_cb(RETRO_LOG_INFO, "RA2: %s\n", __FUNCTION__);
 }
 
@@ -428,7 +462,7 @@ size_t retro_serialize_size(void)
 {
     try
     {
-        const size_t size = ra2::RetroSerialisation::getSize();
+        const size_t size = ra2::RetroSerialisation::getSize(ourGame->getSaveFolder());
         ra2::log_cb(RETRO_LOG_INFO, "RA2: %s - size = %" SIZE_T_FMT "\n", __FUNCTION__, size);
         return size;
     }
@@ -443,7 +477,7 @@ bool retro_serialize(void *data, size_t size)
 {
     try
     {
-        ra2::RetroSerialisation::serialise(data, size, ourGame->getDiskControl());
+        ra2::RetroSerialisation::serialise(data, size, ourGame->getSaveFolder(), ourGame->getDiskControl());
         return true;
     }
     catch (const std::exception &e)
@@ -459,7 +493,7 @@ bool retro_unserialize(const void *data, size_t size)
 
     try
     {
-        ra2::RetroSerialisation::deserialise(data, size, ourGame->getDiskControl());
+        ra2::RetroSerialisation::deserialise(data, size, ourGame->getSaveFolder(), ourGame->getDiskControl());
         return true;
     }
     catch (const std::exception &e)
